@@ -28,8 +28,8 @@ set -l sap $STEP_PATH/.gitconfig-sap
 
 fill_identity $com user.name  'github.com'       'What is your github author name?'
 fill_identity $com user.email 'github.com'       'What is your github author email?'
-fill_identity $sap user.name  'github.tools.sap' 'What is your github author name?'
-fill_identity $sap user.email 'github.tools.sap' 'What is your github author email?'
+fill_identity $sap user.name  'github.tools.sap' 'What is your github tools author name?'
+fill_identity $sap user.email 'github.tools.sap' 'What is your github tools author email?'
 
 lnWithBackup $STEP_PATH/.gitconfig     $HOME/.gitconfig
 lnWithBackup $com                      $HOME/.gitconfig-com
