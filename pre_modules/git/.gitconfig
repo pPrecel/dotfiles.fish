@@ -1,7 +1,3 @@
-[user]
-	name =
-	email =
-	signingKey = BC8FADB5542D9ECE
 [core]
 	pager = diff-so-fancy | less --tabs=4 -RFX
 [interactive]
@@ -11,10 +7,7 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
-[url "https://github.tools.sap/"]
-	insteadOf = git://github.tools.sap/
-[commit]
-	gpgSign = true
-[credential "https://github.tools.sap"]
-	helper =
-	helper = !/opt/homebrew/bin/gh auth git-credential
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+	path = ~/.gitconfig-com
+[includeIf "hasconfig:remote.*.url:https://github.tools.sap/**"]
+	path = ~/.gitconfig-sap
