@@ -34,3 +34,20 @@ fill_identity $sap user.email 'github.tools.sap' 'What is your github tools auth
 lnWithBackup $STEP_PATH/.gitconfig     $HOME/.gitconfig
 lnWithBackup $com                      $HOME/.gitconfig-com
 lnWithBackup $sap                      $HOME/.gitconfig-sap
+
+# Install gpg-agent.conf. GPG is strict about ~/.gnupg permissions, so ensure
+# the directory is 0700 and copy the file in as 0600 (a hard link would inherit
+# the repo copy's looser mode). Takes effect on the next gpg-agent start.
+set -l gnupg_dir $HOME/.gnupg
+mkdir -p $gnupg_dir
+    and chmod 700 $gnupg_dir
+    or abort "failed to prepare $gnupg_dir"
+
+if test -f $gnupg_dir/gpg-agent.conf
+    cp $gnupg_dir/gpg-agent.conf $gnupg_dir/gpg-agent.conf.backup
+    info "Backup complete '$gnupg_dir/gpg-agent.conf.backup'"
+end
+cp $STEP_PATH/gpg-agent.conf $gnupg_dir/gpg-agent.conf
+    and chmod 600 $gnupg_dir/gpg-agent.conf
+    and info "Copy complete to '$gnupg_dir/gpg-agent.conf'"
+    or abort "failed to install gpg-agent.conf"
