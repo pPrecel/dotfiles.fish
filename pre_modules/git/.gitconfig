@@ -7,6 +7,8 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+[url "https://github.tools.sap/"]
+	insteadOf = git://github.tools.sap/
 [includeIf "hasconfig:remote.*.url:https://github.com/**"]
 	path = ~/.gitconfig-com
 [includeIf "hasconfig:remote.*.url:https://github.tools.sap/**"]

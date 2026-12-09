@@ -4,8 +4,6 @@
 	signingKey = BC8FADB5542D9ECE
 [commit]
 	gpgSign = true
-[url "https://github.tools.sap/"]
-	insteadOf = git://github.tools.sap/
 [credential "https://github.tools.sap"]
 	helper =
 	helper = !/opt/homebrew/bin/gh auth git-credential
