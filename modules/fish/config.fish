@@ -3,8 +3,11 @@
 # disable greeting
 set fish_greeting
 
+# enable gpg signing for git
+set -gx GPG_TTY (tty)
+
 set -gx GOPATH "$HOME/go"
-set -gx KCPCONFIG "$HOME/.kcp/config-dev.yaml"
+# set -gx KCPCONFIG "$HOME/.kcp/config-dev.yaml"
 set -gx ISTIOCTL_PATH (which istioctl)
 
 set -gx EDITOR (which vim)
@@ -34,7 +37,9 @@ alias diff='colordiff'
 set KP $GOPATH/src/github.com/kyma-project
 set KI $GOPATH/src/github.com/kyma-incubator
 set PP $GOPATH/src/github.com/pPrecel
+set CH $GOPATH/src/github.com/container-hosting
 set GH $GOPATH/src/github.com
+set DH $GOPATH/src/github.com/kyma-project/dev-hub
 
 # tcl-tk
 set -gx LDFLAGS "-L/usr/local/opt/tcl-tk/lib"
