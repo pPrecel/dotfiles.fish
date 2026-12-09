@@ -4,7 +4,7 @@
 set fish_greeting
 
 # enable gpg signing for git
-set -gx GPG_TTY (tty)
+# set -gx GPG_TTY (tty)
 
 set -gx GOPATH "$HOME/go"
 # set -gx KCPCONFIG "$HOME/.kcp/config-dev.yaml"
